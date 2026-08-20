@@ -1,5 +1,26 @@
-node_modules/
+```
+# Gradle
+.gradle/
+build/
+target/
+
+# Dependencies
+libs/
+
+# IDE
+.idea/
+.vscode/
+
+# System
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Temporary files
+*.tmp
+*.temp
+```node_modules/
 .next/
 dist/
-build/
-*.log
