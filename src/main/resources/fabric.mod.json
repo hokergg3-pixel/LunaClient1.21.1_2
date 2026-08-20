@@ -1,0 +1,30 @@
+{
+	"schemaVersion": 1,
+	"id": "autopunch",
+	"version": "${version}",
+	"name": "AutoPunch",
+	"description": "A simple auto-punch mod with a beautiful menu",
+	"authors": [
+		"Developer"
+	],
+	"contact": {
+		"homepage": "https://github.com/example/autopunch"
+	},
+	"license": "MIT",
+	"icon": "assets/autopunch/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"client": [
+			"com.example.autopunch.AutoPunchClient"
+		]
+	},
+	"mixins": [
+		"autopunch.mixins.json"
+	],
+	"depends": {
+		"fabricloader": ">=0.16.5",
+		"minecraft": "~1.21.1",
+		"java": ">=21",
+		"fabric-api": "*"
+	}
+}

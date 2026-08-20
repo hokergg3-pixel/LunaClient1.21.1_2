@@ -1,0 +1,18 @@
+```
+# Dependencies
+.gradle/
+build/
+
+# Java artifacts
+*.jar
+*.class
+
+# JDK and Gradle distributions
+jdk-*/
+gradle-*/
+
+# Compressed archives
+*.zip
+*.tar.gz
+*.tar
+```
