@@ -1,26 +1,18 @@
 ```
-# Gradle
+# Dependencies
 .gradle/
 build/
-target/
 
-# Dependencies
-libs/
+# Java artifacts
+*.jar
+*.class
 
-# IDE
-.idea/
-.vscode/
+# JDK and Gradle distributions
+jdk-*/
+gradle-*/
 
-# System
-.DS_Store
-Thumbs.db
-
-# Logs
-*.log
-
-# Temporary files
-*.tmp
-*.temp
-```node_modules/
-.next/
-dist/
+# Compressed archives
+*.zip
+*.tar.gz
+*.tar
+```

@@ -79,21 +79,24 @@ public class AutoPunchClient implements ClientModInitializer {
         Entity closestTarget = null;
         double closestDistance = range;
 
-        for (Entity entity : player.getWorld().getEntities()) {
-            if (entity == player) continue;
-            if (!(entity instanceof LivingEntity living)) continue;
-            if (living.isDead()) continue;
+        var world = player.getWorld();
+        var entities = world.getEntitiesByClass(LivingEntity.class, 
+            player.getBoundingBox().expand(range), 
+            entity -> entity != null && !entity.isDead());
+        
+        for (LivingEntity living : entities) {
+            if (living == player) continue;
 
-            double distance = player.squaredDistanceTo(entity);
+            double distance = player.squaredDistanceTo(living);
             if (distance > closestDistance * closestDistance) continue;
 
             boolean isValidTarget = false;
 
-            if (entity instanceof PlayerEntity otherPlayer) {
+            if (living instanceof PlayerEntity otherPlayer) {
                 if (hitPlayers && otherPlayer != player) {
                     isValidTarget = true;
                 }
-            } else if (entity instanceof HostileEntity) {
+            } else if (living instanceof HostileEntity) {
                 if (hitHostileMobs) {
                     isValidTarget = true;
                 }
@@ -101,7 +104,7 @@ public class AutoPunchClient implements ClientModInitializer {
 
             if (isValidTarget && distance < closestDistance * closestDistance) {
                 closestDistance = Math.sqrt(distance);
-                closestTarget = entity;
+                closestTarget = living;
             }
         }
 
